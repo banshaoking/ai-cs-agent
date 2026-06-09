@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  ai-cs-agent:
+    build: .
+    container_name: ai-cs-agent
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data          # 持久化 ChromaDB + SQLite
+    env_file:
+      - .env                      # 从 .env 读取配置
+    environment:
+      - DATA_DIR=/app/data
+      - CHROMA_PERSIST_DIR=/app/data/chromadb
+      - TICKET_DB_PATH=/app/data/tickets.db
+    restart: unless-stopped
